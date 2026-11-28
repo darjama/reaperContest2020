@@ -5,7 +5,7 @@ import { addVote, clearVotes } from '../../redux/voting/voteActions';
 import { updateNote, clearNotes } from '../../redux/notes/notesActions';
 import { validateEmail } from '../common/SharedFormulas';
 import MixRow from './MixRow.js';
-import PlayerBar from './PlayerBar.js';
+import PlayerBar from '../common/PlayerBar.js';
 import {
   mixUri,
   shuffle,
@@ -177,7 +177,7 @@ export default function VotingBooth({ contestId, entries, details, resultDay }) 
       };
       // scroll while held near the top, or near the player at the bottom
       state.timer = setInterval(() => {
-        const player = document.querySelector('.vt-player');
+        const player = document.querySelector('.pb-player');
         const bottom = player.getBoundingClientRect().top;
         let by = 0;
         if (state.y < EDGE * 2) by = -SCROLL_STEP;

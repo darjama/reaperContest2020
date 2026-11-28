@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { pad } from './voteHelpers.js';
+import { pad } from '../Vote/voteHelpers.js';
+import '../../css/playerBar.css';
 
 const mmss = (seconds) => {
   const whole = Math.max(0, Math.floor(seconds || 0));
@@ -7,7 +8,7 @@ const mmss = (seconds) => {
 };
 
 // The audio element and its controls. `track` is {mixnum, uri, offset,
-// normalize}; `markers` are the song sections as {name, time}.
+// normalize, label}; `markers` are the song sections as {name, time}.
 export default function PlayerBar({
   track,
   markers,
@@ -78,7 +79,7 @@ export default function PlayerBar({
   };
 
   return (
-    <div className='vt-player'>
+    <div className='pb-player'>
       <audio
         ref={audio}
         src={uri}
@@ -96,17 +97,19 @@ export default function PlayerBar({
           setPlaying(false);
         }}
       />
-      <div className='hm-wrap vt-controls'>
+      <div className='hm-wrap pb-controls'>
         {problem && track && !locked ? (
-          <div className='vt-problem' role='alert'>
+          <div className='pb-problem' role='alert'>
             Couldn't play this mix ({problem}).{' '}
             <a href={track.uri} target='_blank' rel='noopener noreferrer'>
               Open the file
             </a>
           </div>
         ) : null}
-        <div className='vt-now'>{track ? `Mix ${pad(track.mixnum)}` : ''}</div>
-        <div className='vt-buttons'>
+        <div className='pb-now'>
+          {track ? track.label || `Mix ${pad(track.mixnum)}` : ''}
+        </div>
+        <div className='pb-buttons'>
           <button
             type='button'
             aria-label='Previous mix'
@@ -125,7 +128,7 @@ export default function PlayerBar({
           </button>
           <button
             type='button'
-            className='vt-main'
+            className='pb-main'
             aria-label={playing ? 'Pause' : 'Play'}
             disabled={locked}
             onClick={() => setPlaying(!playing)}
@@ -149,7 +152,7 @@ export default function PlayerBar({
             &#9197;
           </button>
         </div>
-        <div className='vt-seek'>
+        <div className='pb-seek'>
           <span>{mmss(time)}</span>
           <input
             type='range'
@@ -163,7 +166,7 @@ export default function PlayerBar({
           />
           <span>{mmss(duration)}</span>
         </div>
-        <div className='vt-options'>
+        <div className='pb-options'>
           {markers.length ? (
             <React.Fragment>
               <label>

@@ -375,92 +375,6 @@
   color: #ef9a85;
 }
 
-/* player, pinned to the bottom of the window */
-.vt-player {
-  position: sticky;
-  bottom: 0;
-  z-index: 5;
-  background: #12161a;
-  border-top: 1px solid var(--line);
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.4);
-}
-
-.vt-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-}
-
-.vt-problem {
-  flex-basis: 100%;
-  color: #ef9a85;
-  font-size: 14px;
-}
-
-.vt-now {
-  min-width: 5.5em;
-  font: 700 20px var(--head);
-}
-
-.vt-buttons {
-  display: flex;
-  gap: 6px;
-}
-
-.vt-buttons button {
-  min-width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.vt-buttons .vt-main {
-  min-width: 48px;
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-
-.vt-seek {
-  flex: 1 1 280px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  color: var(--muted);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-
-.vt-seek input {
-  flex: 1;
-  min-width: 0;
-}
-
-.vt-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  align-items: center;
-  color: var(--text-soft);
-  font-size: 13px;
-}
-
-.vt .vt-options select {
-  display: inline-block;
-  width: auto;
-  margin: 0 0 0 4px;
-  padding: 3px 6px;
-  font-size: 13px;
-}
-
 /* closed states */
 .vt-closed {
   padding-top: 32px;
@@ -503,11 +417,5 @@
 
   .vt-name small {
     display: none;
-  }
-
-  .vt-controls {
-    gap: 6px 10px;
-    padding-top: 8px;
-    padding-bottom: 8px;
   }
 }

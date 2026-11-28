@@ -1,0 +1,466 @@
+/* Results page, also shown inside the Archive. Builds on .hm in home.css */
+.hm.rs {
+  padding-bottom: 0;
+  text-align: left;
+}
+
+.rs-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.hm .rs-hero h1 {
+  color: var(--accent);
+  font-size: 3.75em;
+  margin-bottom: 8px;
+}
+
+.rs-hero .hm-count {
+  width: 340px;
+  max-width: 100%;
+}
+
+.rs-title,
+.rs-message {
+  text-align: center;
+  padding-top: 16px;
+}
+
+.rs-message {
+  padding-bottom: 40px;
+}
+
+.rs-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding-top: 24px;
+  padding-bottom: 32px;
+}
+
+.rs button,
+.rs select,
+.rs input {
+  font-family: 'Ubuntu', sans-serif;
+}
+
+.rs label {
+  margin: 0;
+}
+
+/* top three */
+.rs-podium {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .rs-podium {
+    grid-template-columns: 1fr 1.35fr 1fr;
+  }
+
+  .rs-p1 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* Every card reaches the same floor and each lower place starts further
+     down, so the winner stays on top however many mixes share a place. */
+  .rs-p2 {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 40px;
+  }
+
+  .rs-p3 {
+    grid-column: 3;
+    grid-row: 1;
+    margin-top: 72px;
+  }
+}
+
+.rs-place {
+  --medal: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--medal);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+}
+
+.rs-p1 {
+  padding-top: 28px;
+  padding-bottom: 28px;
+  background: #2a3329;
+}
+
+.rs-p2 {
+  --medal: var(--blue);
+}
+
+.rs-p3 {
+  --medal: var(--rust);
+}
+
+.rs-medal {
+  color: var(--medal);
+  font: 700 15px var(--head);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* tied mixes stack inside one card */
+.rs-place > div + div + div {
+  margin-top: 16px;
+}
+
+.rs-who {
+  margin: 6px 0;
+  font: 700 28px/1.15 var(--head);
+  overflow-wrap: anywhere;
+}
+
+.rs-p1 .rs-who {
+  color: var(--accent);
+  font-size: 40px;
+}
+
+.rs-meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.hm .rs-btn {
+  display: inline-block;
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 16px;
+  font: 700 17px var(--head);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hm .rs-btn:hover {
+  border-color: var(--muted);
+}
+
+.hm .rs-p1 .rs-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.hm .rs-congrats {
+  max-width: 62ch;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* standings */
+.rs-scroll {
+  overflow-x: auto;
+}
+
+.rs table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rs th,
+.rs td {
+  width: 1%; /* shrink to fit, leaving the spare width to the mixer */
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.rs th:first-child,
+.rs td:first-child {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.rs th.rs-name,
+.rs td.rs-name {
+  width: auto;
+  text-align: left;
+}
+
+.rs th button {
+  /* room for the sort arrow, so columns don't shift when it appears */
+  min-width: 4.5em;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.rs th.rs-name button {
+  min-width: 0;
+}
+
+.rs th[aria-sort] button {
+  color: #fff;
+}
+
+.rs tr.rs-on td {
+  background: #2a3329;
+}
+
+.rs-play {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: none;
+  color: var(--accent);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.rs-on .rs-play {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.hm .rs-hint {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .rs .rs-extra {
+    display: none;
+  }
+
+  .rs th,
+  .rs td {
+    padding: 8px 4px;
+  }
+
+  .rs th button {
+    min-width: 0;
+  }
+
+  .rs table {
+    font-size: 14px;
+  }
+
+  .rs td.rs-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+.rs-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rs-downloads .rs-btn {
+  flex: 1 1 220px;
+}
+
+/* comments and stats */
+.rs-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .rs-two {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .rs-two.rs-single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.rs-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.rs-filters label {
+  flex: 1 1 180px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.rs-filters select,
+.rs-filters input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 10px;
+  font-size: 15px;
+}
+
+.rs-comments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 420px;
+  overflow: auto;
+}
+
+.rs-comments li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.rs-comments small {
+  display: block;
+  color: var(--muted);
+}
+
+.rs-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hm .rs-views .rs-btn[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.rs-chart {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 190px;
+  margin-top: 8px;
+  padding-top: 18px;
+  border-bottom: 1px solid var(--muted);
+}
+
+.rs-col {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+}
+
+.rs-col:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.rs-col span {
+  color: var(--text-soft);
+  font-size: 12px;
+}
+
+.rs-col b {
+  display: block;
+  width: 100%;
+  max-width: 34px;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+}
+
+.rs-col:hover b {
+  background: var(--accent-hover);
+}
+
+.rs-range {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.rs-range u {
+  position: absolute;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--muted);
+}
+
+.rs-range i {
+  position: absolute;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  margin-bottom: -5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+/* star scale for the by-voter view */
+.rs-scaled {
+  margin-left: 22px;
+}
+
+.rs-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.rs-grid em {
+  position: absolute;
+  right: 100%;
+  top: -8px;
+  margin-right: 8px;
+  color: var(--muted);
+  font: 400 12px/16px 'Ubuntu', sans-serif;
+}
+
+.rs-axis {
+  display: flex;
+  gap: 2px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.rs-axis span {
+  flex: 1;
+  min-width: 0;
+}
+
+.rs-tip {
+  min-height: 1.5em;
+  margin-top: 6px;
+  color: var(--text-soft);
+  font-size: 13px;
+}

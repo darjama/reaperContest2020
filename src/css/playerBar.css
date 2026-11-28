@@ -1,0 +1,122 @@
+/* Mix player pinned to the bottom of the window (Vote and Results) */
+.pb-player {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: #12161a;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.4);
+  text-align: left;
+}
+
+.pb-player button,
+.pb-player select {
+  font-family: 'Ubuntu', sans-serif;
+}
+
+.pb-player label {
+  margin: 0;
+}
+
+.pb-player input {
+  accent-color: var(--accent);
+}
+
+.pb-player button:disabled,
+.pb-player input:disabled,
+.pb-player select:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.pb-problem {
+  flex-basis: 100%;
+  color: #ef9a85;
+  font-size: 14px;
+}
+
+.pb-now {
+  min-width: 5.5em;
+  max-width: 14em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 700 20px var(--head);
+}
+
+.pb-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.pb-buttons button {
+  min-width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pb-buttons .pb-main {
+  min-width: 48px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.pb-seek {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-seek input {
+  flex: 1;
+  min-width: 0;
+}
+
+.pb-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.hm .pb-options select {
+  display: inline-block;
+  width: auto;
+  margin: 0 0 0 4px;
+  padding: 3px 6px;
+  font-size: 13px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .pb-controls {
+    gap: 6px 10px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
