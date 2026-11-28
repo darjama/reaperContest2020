@@ -1,12 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Card, Table, Container } from 'react-bootstrap';
-import nativeVsts from './nativeVsts';
-import nativeJsfx from './nativeJsfx';
-import tukanJsfx from './tukanJsfx';
-import vstParser from './vstParser';
+import analyzeProject, { isProject } from './analyzeProject';
 import axios from 'axios';
-
-const allJsfx = new Set([...nativeJsfx, ...tukanJsfx]);
 
 export default function MixCheck() {
   const [notAllowedFx, setNotAllowedFx] = useState([]);
@@ -14,7 +9,6 @@ export default function MixCheck() {
   const [impulses, setImpulses] = useState([]);
   const [neededJSFX, setNeededJSFX] = useState([]);
   const [fileText, setFileText] = useState('');
-  const [projectDetails, setProjectDetails] = useState('');
   const [contestFiles, setContestFiles] = useState([]);
 
   useEffect(() => {
@@ -24,55 +18,11 @@ export default function MixCheck() {
   }, []);
 
   useEffect(() => {
-    // split tracks
-    const tracks = fileText.split('<TRACK');
-    setProjectDetails(tracks[0]);
-    const tracksObj = {};
-    const vsts = [];
-    const jsfxList = new Set();
-    const impulseList = new Set();
-
-    tracks.forEach((track) => {
-      // get VSTs
-      const trackVsts = track.split('<VST ').map((vst) => vst.split('\n'));
-      trackVsts.shift();
-      vsts.push(trackVsts);
-      // get JSFC
-      track.split('<JS ').forEach((js, i) => {
-        if (!i) return;
-        const line = js.split('"');
-        if (line[0]) {
-          jsfxList.add(line[0].trim());
-        } else {
-          jsfxList.add(line[1]);
-        }
-      });
-    });
-    setNeededJSFX([...jsfxList]);
-
-    const vstFiles = vstParser(vsts);
-    const newNotAllowed = new Set();
-    vstFiles.forEach((vst) => {
-      if (!nativeVsts.includes(vst.file)) {
-        newNotAllowed.add(vst);
-      }
-      vst.impulses.forEach((impulse) => impulseList.add(impulse));
-    });
-    setImpulses([...impulseList]);
-    const waves = fileText.split('<SOURCE');
-    waves.shift();
-    const audioFiles = new Set();
-    waves.forEach((a, i) => {
-      const temp1 = a.split('\r\n')[1].trim().split('FILE ')[1];
-      if (!temp1) {
-        console.log('undefined temp', i, a);
-        return;
-      }
-      // @ts-ignore
-      audioFiles.add(temp1.replaceAll('"', '').split(/[/\\]/).pop());
-    });
-    setProjectAudio([...audioFiles].sort());
-    setNotAllowedFx([...newNotAllowed].sort());
+    const project = analyzeProject(fileText);
+    setNeededJSFX(project.customJsfx);
+    setImpulses(project.impulses);
+    setProjectAudio(project.audioFiles);
+    setNotAllowedFx(project.plugins);
   }, [fileText]);
 
   function loadMix(e) {
@@ -83,17 +33,14 @@ export default function MixCheck() {
     });
   }
 
-  const extraAudio = [];
-
-  const notValid = !!fileText && !projectDetails.includes('<REAPER_PROJECT');
-  const isValid = !!fileText && projectDetails.includes('<REAPER_PROJECT');
-  const notLoaded = !fileText;
+  const notValid = !!fileText && !isProject(fileText);
+  const isValid = !!fileText && isProject(fileText);
 
   const results = [
     {
-      name: 'VSTs',
-      none: 'No Non-native VSTs found.',
-      some: 'The following VSTs need to be removed or replaced before submitting your project:',
+      name: 'Plugins',
+      none: 'No third-party plugins found.',
+      some: 'The following plugins need to be removed or replaced before submitting your project:',
       color: 'red',
       array: notAllowedFx,
       mapFunc: (fx, i) => (
@@ -109,7 +56,7 @@ export default function MixCheck() {
       none: 'No Non-native JSFX found.',
       some: 'Please include the following JSFX with your submission:',
       color: 'yellow',
-      array: neededJSFX.filter((a) => !allJsfx.has(a)).sort(),
+      array: neededJSFX,
       mapFunc: (fx, i) => (
         <tr key={fx + i}>
           <td>{fx}</td>
@@ -133,7 +80,7 @@ export default function MixCheck() {
       none: 'No impulse files found.',
       some: 'Please include the following impulse files when submitting your project:',
       color: 'yellow',
-      array: impulses.sort(),
+      array: impulses,
       mapFunc: (file, i) => (
         <tr key={file + i}>
           <td>{file}</td>

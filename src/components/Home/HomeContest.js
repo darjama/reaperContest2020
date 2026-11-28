@@ -28,7 +28,7 @@ const LINKS = {
   archive: ['/archive', 'Browse the Archive'],
 };
 
-function useNow() {
+export function useNow() {
   const [now, setNow] = React.useState(() => new Date());
   React.useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 1000);
@@ -39,7 +39,7 @@ function useNow() {
 
 const pad = (n) => String(n).padStart(2, '0');
 
-function Countdown({ phase, now }) {
+export function Countdown({ phase, now }) {
   const { days, hours, minutes, seconds } = splitDuration(phase.target - now);
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const parts = [
