@@ -1,0 +1,513 @@
+/* Vote page. Builds on the shared .hm styles in home.css */
+.hm.vt {
+  padding-bottom: 0;
+}
+
+.vt-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.hm .vt-hero h1 {
+  color: var(--accent);
+  font-size: 3.75em;
+  margin-bottom: 8px;
+}
+
+.vt-hero .hm-count {
+  width: 340px;
+  max-width: 100%;
+}
+
+.vt-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding-top: 24px;
+  padding-bottom: 32px;
+}
+
+.vt-stack,
+.vt-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .vt-layout {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  }
+
+  .vt-side {
+    position: sticky;
+    top: 12px;
+  }
+}
+
+.hm.vt h2 {
+  margin-bottom: 6px;
+}
+
+.vt label {
+  margin: 0;
+}
+
+.vt button,
+.vt select,
+.vt input,
+.vt textarea {
+  font-family: 'Ubuntu', sans-serif;
+}
+
+.vt select,
+.vt input[type='email'],
+.vt textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 9px 12px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.vt select:focus-visible,
+.vt input:focus-visible,
+.vt textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.vt input[type='checkbox'],
+.vt input[type='range'] {
+  accent-color: var(--accent);
+}
+
+.vt button:disabled,
+.vt input:disabled,
+.vt select:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* who is voting */
+.vt-who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--blue);
+}
+
+.vt-who > div {
+  flex: 1 1 260px;
+}
+
+.vt-who > label {
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+
+/* list controls */
+.vt-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.vt-tools button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 5px 14px;
+  font-size: 14px;
+}
+
+.vt-tools .vt-allnotes {
+  margin-right: auto;
+}
+
+.vt-tools button:hover {
+  border-color: var(--muted);
+}
+
+/* mixes */
+.vt-mixes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.vt-mix {
+  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.vt-mix.vt-on {
+  border-color: var(--accent);
+  background: #2a3329;
+}
+
+/* floats above the other rows, but below the player */
+.vt-mix.vt-drag {
+  position: relative;
+  z-index: 4;
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+
+.vt-mix.vt-over {
+  border-color: var(--blue);
+}
+
+.vt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.vt-move {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: -6px;
+}
+
+.vt-move button {
+  width: 24px;
+  height: 20px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.vt-move button:hover:enabled {
+  color: #fff;
+  background: var(--line);
+}
+
+.vt-arrows {
+  display: grid;
+}
+
+.vt-move .vt-grip {
+  height: 40px;
+  font-size: 18px;
+  cursor: grab;
+  /* a finger on the grip drags the row instead of scrolling the page */
+  touch-action: none;
+  user-select: none;
+}
+
+.vt-play {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: none;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.vt-on .vt-play {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.vt-name {
+  margin-right: auto;
+  font: 700 22px var(--head);
+}
+
+.vt-name small {
+  margin-left: 8px;
+  font: 400 13px 'Ubuntu', sans-serif;
+  color: var(--muted);
+}
+
+/* the slider sits invisibly over the stars */
+.vt-stars {
+  position: relative;
+  display: inline-block;
+  color: #4a545d;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.vt-stars i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  font-style: normal;
+  color: var(--accent);
+}
+
+.vt-stars input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.vt .vt-stars input:disabled {
+  opacity: 0;
+}
+
+.vt-stars input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1px;
+  height: 30px;
+}
+
+.vt-stars.vt-locked {
+  opacity: 0.4;
+}
+
+.vt-stars:focus-within {
+  outline: 2px solid var(--accent);
+}
+
+.vt-score {
+  width: 2.2em;
+  text-align: right;
+  color: var(--muted);
+  font: 700 19px var(--head);
+  font-variant-numeric: tabular-nums;
+}
+
+.vt-notebtn {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text-soft);
+  padding: 5px 12px;
+  font-size: 14px;
+}
+
+.vt-notebtn.vt-has {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.vt-mine,
+.vt-hint,
+.hm.vt .vt-hint {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ballot */
+.vt-side .hm-btn {
+  width: 100%;
+  text-align: center;
+}
+
+.vt-meter {
+  height: 10px;
+  margin: 8px 0 14px;
+  overflow: hidden;
+  background: var(--bg);
+  border-radius: 9px;
+}
+
+.vt-meter i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.vt .vt-field {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.vt .vt-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+
+.vt-check input {
+  margin-top: 5px;
+}
+
+.hm.vt .vt-hint {
+  margin: 8px 0 0;
+}
+
+.hm.vt .vt-failed {
+  margin: 8px 0 0;
+  color: #ef9a85;
+}
+
+/* player, pinned to the bottom of the window */
+.vt-player {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: #12161a;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.vt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.vt-problem {
+  flex-basis: 100%;
+  color: #ef9a85;
+  font-size: 14px;
+}
+
+.vt-now {
+  min-width: 5.5em;
+  font: 700 20px var(--head);
+}
+
+.vt-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.vt-buttons button {
+  min-width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.vt-buttons .vt-main {
+  min-width: 48px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.vt-seek {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vt-seek input {
+  flex: 1;
+  min-width: 0;
+}
+
+.vt-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.vt .vt-options select {
+  display: inline-block;
+  width: auto;
+  margin: 0 0 0 4px;
+  padding: 3px 6px;
+  font-size: 13px;
+}
+
+/* closed states */
+.vt-closed {
+  padding-top: 32px;
+  padding-bottom: 40px;
+}
+
+.vt-closed .hm-card {
+  text-align: center;
+  padding: 40px 24px;
+  border: 1px solid var(--accent);
+}
+
+.vt-closed p {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+  .vt-mix {
+    padding: 10px;
+  }
+
+  .vt-row {
+    column-gap: 10px;
+  }
+
+  /* rows are dragged by the grip instead of using the arrows */
+  .vt-arrows {
+    display: none;
+  }
+
+  .vt-move .vt-grip {
+    width: 32px;
+    height: 44px;
+    font-size: 20px;
+  }
+
+  .vt-stars {
+    font-size: 25px;
+  }
+
+  .vt-name small {
+    display: none;
+  }
+
+  .vt-controls {
+    gap: 6px 10px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}

@@ -10,6 +10,8 @@ import Comments from './Comments';
 import Playlist from '../common/Playlist';
 import Player from '../common/Player';
 import '/src/css/results.css';
+// playlist styles
+import '/src/css/vote.css';
 
 const Results = function (props) {
   const [details, setDetails] = useState();

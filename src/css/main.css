@@ -48,13 +48,3 @@ body {
   border: 1px solid grey;
   color: white;
 }
-
-.countdown-table {
-  border: solid 1px grey;
-  border-radius: 3px;
-  padding: 6px;
-}
-
-.countdown-label {
-  font-size: 1.4rem;
-}
