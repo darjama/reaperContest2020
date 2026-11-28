@@ -20,8 +20,8 @@ const MONTHS = [
 ];
 
 const LINKS = {
-  rules: ['/getstarted', 'Read the Rules'],
-  howToVote: ['/getstarted', 'How Voting Works'],
+  rules: ['/getstarted', 'Read the Rules', '#rules'],
+  howToVote: ['/getstarted', 'How Voting Works', '#vote'],
   submit: ['/submit', 'Submit Your Mix'],
   vote: ['/vote', 'Vote Now'],
   results: ['/results', 'See the Results'],
@@ -156,9 +156,13 @@ export default function HomeContest({ details, onGetTracks }) {
                     </button>
                   );
                 }
-                const [to, label] = LINKS[action];
+                const [pathname, label, hash] = LINKS[action];
                 return (
-                  <Link key={action} className={className} to={to + search}>
+                  <Link
+                    key={action}
+                    className={className}
+                    to={{ pathname, search, hash }}
+                  >
                     {label}
                   </Link>
                 );

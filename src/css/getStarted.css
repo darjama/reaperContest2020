@@ -1,0 +1,326 @@
+/* Get Started page. Builds on the shared .hm styles in home.css */
+.gs-hero {
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+
+.hm h1.gs-title {
+  color: var(--accent);
+  font-size: 3.75em;
+  margin-bottom: 8px;
+}
+
+.gs-hero p {
+  max-width: 56ch;
+}
+
+.gs-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.hm .gs-jumps a {
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 16px;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.hm .gs-jumps a:hover {
+  border-color: var(--accent);
+}
+
+/* leave room for the sticky menu when jumping to a section */
+.gs [id] {
+  scroll-margin-top: 76px;
+}
+
+.gs-section {
+  padding-top: 40px;
+}
+
+.gs h3 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.gs h4 {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.gs ol,
+.gs ul {
+  color: var(--text-soft);
+}
+
+.gs li {
+  margin-bottom: 8px;
+}
+
+/* setup */
+#setup > .hm-card + .hm-card {
+  margin-top: 16px;
+}
+
+.gs-solo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
+.gs-solo > div {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.gs-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.hm .gs-tip {
+  flex-basis: 100%;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-size: 15px;
+}
+
+.gs-tip b {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.gs-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+@media (min-width: 800px) {
+  .gs-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gs-two ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.gs-badge {
+  display: inline-block;
+  vertical-align: 3px;
+  margin-left: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 10px;
+  font: 500 13px 'Ubuntu', sans-serif;
+  color: var(--muted);
+}
+
+.gs-url {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.gs-url code {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.gs-url button {
+  flex: none;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* how to participate: three across, or one when too narrow */
+.gs-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 880px) {
+  .gs-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.gs-step {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gs-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gs-step ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.hm .gs-step .hm-btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.gs-num {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 20px;
+}
+
+.gs-step:nth-child(2) .gs-num {
+  background: var(--blue);
+}
+
+.gs-step:nth-child(3) .gs-num {
+  background: var(--rust);
+}
+
+.gs-note {
+  border: 1px solid var(--rust);
+  background: rgba(192, 126, 104, 0.14);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+/* rules */
+.gs-rules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 760px) {
+  .gs-rules {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  }
+}
+
+.gs-rules ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: rule;
+}
+
+.gs-rules li {
+  position: relative;
+  counter-increment: rule;
+  margin: 0;
+  padding: 16px 0 16px 32px;
+  border-top: 1px solid var(--line);
+}
+
+.gs-rules li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.gs-rules li:last-child {
+  padding-bottom: 0;
+}
+
+.gs-rules li::before {
+  content: counter(rule);
+  position: absolute;
+  left: 0;
+  font: 700 24px/1.1 var(--head);
+  color: var(--accent);
+}
+
+.gs-rules strong {
+  display: block;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.hm .gs-rules p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.gs-specs {
+  display: grid;
+  gap: 12px;
+}
+
+.gs-specs > div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.gs-specs b {
+  display: block;
+  font: 700 42px/1.05 var(--head);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-specs span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.gs-check {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--accent);
+}
+
+.gs-check > div {
+  flex: 1 1 320px;
+}
+
+.hm .gs-help {
+  margin: 28px 0 0;
+  text-align: center;
+}

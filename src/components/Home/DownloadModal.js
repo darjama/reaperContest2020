@@ -7,7 +7,7 @@ const rules = [
   'Your mix should be done with Reaper using native and JSFX effects.',
   'Source files should not be glued, re-rendered or destructively edited.',
   'Additional samples should not be used, but reverb impulses are allowed.',
-  'Submissions should include a FLAC mix, Reaper project file, any impulses and any non-standard/Tukan JSFX files.',
+  "Submissions should include a FLAC mix, Reaper project file, any impulses and any non-standard JSFX files (Tukan plugins don't need to be included).",
 ];
 /**
  * @param {{ open: boolean; toggle: VoidFunction; url: string; }} props
@@ -37,7 +37,7 @@ function DownloadModal(props) {
         </ul>
       </Modal.Body>
       <Modal.Footer>
-        <Link to='/getstarted'>See full contest rules</Link>
+        <Link to='/getstarted#rules' onClick={toggle}>See full contest rules</Link>
         <a className='dl-download' href={url} onClick={toggle}>
           Download now
         </a>
