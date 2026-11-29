@@ -18,13 +18,6 @@ jest.mock('../Results/Results', () => {
   };
 });
 
-jest.mock('../common/Hero', () => {
-  const React = require('react');
-  return function MockHero({ name }) {
-    return React.createElement('h1', null, name);
-  };
-});
-
 const NOW = new Date('2026-11-27T12:00:00Z').getTime();
 
 const makeContest = (overrides) => ({
@@ -94,22 +87,24 @@ beforeEach(() => {
 test('renders artist images, descriptions and contest availability', async () => {
   await renderArchive([pastContest, futureContest]);
 
-  expect(screen.getByText('Past Song by Past Artist')).toBeTruthy();
+  expect(screen.getByText('Past Song')).toBeTruthy();
+  expect(screen.getByText('Past Artist')).toBeTruthy();
   expect(screen.getByText('A past contest description')).toBeTruthy();
   expect(
     screen.getByAltText('Past Artist').getAttribute('src')
   ).toBe('https://example.com/past-artist.jpg');
-  expect(screen.getByText('View results')).toBeTruthy();
+  expect(screen.getByText('View results →')).toBeTruthy();
 
-  const futureCard = screen
-    .getByText('Future Song by Future Artist')
-    .closest('article');
-  expect(futureCard.className).toContain('archive-item--disabled');
-  expect(futureCard.getAttribute('role')).toBeNull();
-  expect(screen.getByText(/Results available/)).toBeTruthy();
+  // a broken image link gives way to the artist's initial
+  fireEvent.error(screen.getByAltText('Past Artist'));
+  expect(screen.queryByAltText('Past Artist')).toBeNull();
+
+  const futureCard = screen.getByText('Future Song').closest('button');
+  expect(futureCard.disabled).toBe(true);
+  expect(screen.getByText(/Results on/)).toBeTruthy();
 
   // Unavailable contests cannot be opened.
-  fireEvent.click(screen.getByText('Future Song by Future Artist'));
+  fireEvent.click(screen.getByText('Future Song'));
   expect(screen.queryByText(/Results for/)).toBeNull();
 });
 
@@ -120,7 +115,7 @@ test('debounces the search and filters by artist, song and description', async (
     drumContest,
   ]);
   const input = screen.getByLabelText('Search contests');
-  const cards = () => container.querySelectorAll('article.archive-item');
+  const cards = () => container.querySelectorAll('.ar-item');
 
   // Several rapid keystrokes must not filter until the user pauses.
   fireEvent.change(input, { target: { value: 'P' } });
@@ -133,7 +128,7 @@ test('debounces the search and filters by artist, song and description', async (
     { timeout: 1000 }
   );
   expect(cards()).toHaveLength(1);
-  expect(screen.getByText('Past Song by Past Artist')).toBeTruthy();
+  expect(screen.getByText('Past Song')).toBeTruthy();
 
   // The description is searchable too.
   fireEvent.change(input, { target: { value: 'drum' } });
@@ -141,7 +136,7 @@ test('debounces the search and filters by artist, song and description', async (
     () => expect(screen.getByText('1 of 3 contests match "drum"')).toBeTruthy(),
     { timeout: 1000 }
   );
-  expect(screen.getByText('Another Song by Another Artist')).toBeTruthy();
+  expect(screen.getByText('Another Song')).toBeTruthy();
 
   // Clearing is immediate rather than waiting for the debounce.
   fireEvent.change(input, { target: { value: '' } });
@@ -161,7 +156,7 @@ test('loads contests in batches with the load more fallback', async () => {
   );
 
   const { container } = await renderArchive(contests);
-  const cards = () => container.querySelectorAll('article.archive-item');
+  const cards = () => container.querySelectorAll('.ar-item');
 
   expect(cards()).toHaveLength(6);
 
@@ -176,7 +171,7 @@ test('loads contests in batches with the load more fallback', async () => {
 test('opens a contest and returns to the archive list', async () => {
   await renderArchive([pastContest]);
 
-  fireEvent.click(screen.getByText('Past Song by Past Artist'));
+  fireEvent.click(screen.getByText('Past Song'));
 
   expect(await screen.findByText('Results for 202501')).toBeTruthy();
   expect(screen.queryByLabelText('Search contests')).toBeNull();
@@ -185,5 +180,24 @@ test('opens a contest and returns to the archive list', async () => {
 
   expect(await screen.findByLabelText('Search contests')).toBeTruthy();
   expect(screen.queryByText('Results for 202501')).toBeNull();
-  expect(screen.getByText('Past Song by Past Artist')).toBeTruthy();
+  expect(screen.getByText('Past Song')).toBeTruthy();
+});
+
+test('filters by year and can clear a search with no matches', async () => {
+  const { container } = await renderArchive([pastContest, futureContest]);
+  const cards = () => container.querySelectorAll('.ar-item');
+
+  fireEvent.change(screen.getByLabelText('Year'), {
+    target: { value: '2025' },
+  });
+  expect(cards()).toHaveLength(1);
+  expect(screen.getByText('1 of 2 contests')).toBeTruthy();
+
+  fireEvent.change(screen.getByLabelText('Search contests'), {
+    target: { value: 'nothing like this' },
+  });
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Clear search' })
+  );
+  expect(cards()).toHaveLength(2);
 });
