@@ -130,10 +130,11 @@ function SubmitForm({ contestFiles }) {
 
     axios
       .get(`/api/upload?filename=${encodeURIComponent(filename)}`)
-      .then((res) =>
-        axios.put(res.data, file, {
+      .then(({ data }) =>
+        // the server says which headers its link was signed with
+        axios.put(data.url, file, {
           onUploadProgress: (event) => setProgress(event.loaded / event.total),
-          headers: { 'Content-Type': 'application/octet-stream' },
+          headers: data.headers,
         })
       )
       .then(() => {

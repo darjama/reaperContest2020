@@ -1,7 +1,11 @@
 [
   {
   "origin": ["*"],
-  "responseHeader": ["Content-Type"],
+  "responseHeader": [
+    "Content-Type",
+    "x-goog-content-length-range",
+    "x-goog-if-generation-match"
+  ],
   "method": ["PUT"],
   "maxAgeSeconds": 3600
   }
