@@ -148,11 +148,11 @@ export default function ResultsBoard({ details, summary, latest }) {
           playing={playing}
           onPlay={play}
         />
-        <Downloads details={details} />
         <div className={`rs-two${voters.length ? '' : ' rs-single'}`}>
-          <Comments comments={comments} mixes={mixes} />
+          <Downloads details={details} />
           {voters.length ? <VoteStats voters={voters} /> : null}
         </div>
+        <Comments comments={comments} mixes={mixes} />
       </div>
       <PlayerBar
         track={track}

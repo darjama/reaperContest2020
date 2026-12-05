@@ -22,6 +22,7 @@ test('averages ratings and ties equal mixes', () => {
     [2, 4.5, 1],
     [3, 2, 3],
   ]);
+  expect(result.mixes.map((m) => m.deviation)).toEqual([0.5, 0.5, null]);
   expect(result.hasRatings).toBe(true);
   expect(result.hasPoints).toBe(false);
   expect(result.voteCount).toBe(2);

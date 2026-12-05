@@ -74,6 +74,18 @@ test('the comments can be expanded and collapsed', async () => {
   expect(card.classList.contains('rs-expanded')).toBe(false);
 });
 
+test('the info button shows the columns narrow screens leave out', async () => {
+  serve();
+  const { container } = show();
+  await screen.findByText('Standings');
+  const info = screen.getByRole('button', { name: 'More info on mix 2' });
+  fireEvent.click(info);
+  const detail = container.querySelector('.rs-detail');
+  expect(detail.textContent).toMatch(/Std dev.*Dynamic range.*Tracks/);
+  fireEvent.click(info);
+  expect(container.querySelector('.rs-detail')).toBeNull();
+});
+
 test('in the archive there are no congratulations', async () => {
   serve();
   show({ contestid: 202511 });

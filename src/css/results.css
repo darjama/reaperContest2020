@@ -216,6 +216,10 @@
   min-width: 0;
 }
 
+.rs td.rs-rank {
+  font-weight: 700;
+}
+
 .rs th[aria-sort] button {
   color: #fff;
 }
@@ -247,9 +251,121 @@
   font-size: 13px;
 }
 
+/* title and column headings stay under the navbar. Only where the whole table
+   fits, since sticking rules out scrolling it sideways */
+@media (min-width: 900px) {
+  .rs-standings {
+    --title-height: 52px;
+  }
+
+  .hm .rs-standings h2 {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 2;
+    height: var(--title-height);
+    margin: 0;
+    padding-top: 8px;
+    background: var(--surface);
+  }
+
+  .rs-standings .rs-scroll {
+    overflow: visible;
+  }
+
+  .rs-standings th {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--title-height));
+    z-index: 1;
+    background: var(--surface);
+    /* collapsed borders don't travel with a stuck cell */
+    box-shadow: 0 1px 0 var(--line);
+  }
+}
+
+/* with both points and ratings there are a lot of columns to fit */
+@media (min-width: 900px) {
+  .rs .rs-standings th,
+  .rs .rs-standings td {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  .rs .rs-standings th,
+  .rs .rs-standings td {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+}
+
+.rs .rs-info,
+.rs .rs-detail {
+  display: none;
+}
+
+.rs-info button {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  background: none;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.rs-info button[aria-expanded='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.rs-detail dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 24px;
+  margin: 0;
+}
+
+.rs-detail dt {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.rs-detail dd {
+  margin: 0;
+}
+
+.rs-detail small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
 @media (max-width: 700px) {
   .rs .rs-extra {
     display: none;
+  }
+
+  .rs .rs-info {
+    display: table-cell;
+  }
+
+  .rs .rs-detail {
+    display: table-row;
+  }
+
+  .rs .rs-detail td {
+    white-space: normal;
+  }
+
+  /* an open row and its details read as one block */
+  .rs tr.rs-open td {
+    border-bottom: 0;
   }
 
   .rs th,
@@ -273,15 +389,11 @@
 
 .rs-downloads {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 10px;
 }
 
-.rs-downloads .rs-btn {
-  flex: 1 1 220px;
-}
-
-/* comments and stats */
+/* downloads beside stats, then comments */
 .rs-two {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -314,18 +426,10 @@
   margin: 0;
 }
 
-/* expanded: full width, no inner scrolling, the page scrolls instead */
-.rs-comment-card.rs-expanded {
-  grid-column: 1 / -1;
-}
-
+/* expanded: no inner scrolling, the page scrolls instead */
 .rs-expanded .rs-comments {
   max-height: none;
   overflow: visible;
-}
-
-.rs-expanded .rs-comments li {
-  max-width: 75ch;
 }
 
 /* keep the controls in reach, where there's height to spare for them */
@@ -336,6 +440,18 @@
     z-index: 1;
     background: var(--surface);
     padding: 8px 0;
+  }
+
+  /* who it's about on the left, what was said on the right */
+  .rs-comment {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+    align-items: baseline;
+  }
+
+  .hm .rs-note {
+    margin: 0;
   }
 }
 
@@ -377,12 +493,24 @@
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
   overflow-wrap: anywhere;
-  white-space: pre-line;
 }
 
-.rs-comments small {
+.rs-comment-id b {
+  display: block;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.rs-comment-id small {
   display: block;
   color: var(--muted);
+  font-size: 14px;
+}
+
+.hm .rs-note {
+  margin: 4px 0 0;
+  font-size: 15px;
+  white-space: pre-line;
 }
 
 .rs-views {

@@ -5,6 +5,15 @@ const POINTS = { first: 3, second: 2, third: 1 };
 // entries that were never given a mix number aren't part of the contest
 const numbered = (entries) => entries.filter((entry) => entry.mixnum > 0);
 
+const mean = (values) => values.reduce((a, b) => a + b, 0) / values.length;
+
+// of the ratings actually cast, so one rating alone has no spread to report
+const deviation = (values) => {
+  if (values.length < 2) return null;
+  const middle = mean(values);
+  return Math.sqrt(mean(values.map((value) => (value - middle) ** 2)));
+};
+
 const optional = (value) => {
   const number = Number((value && value.$numberDecimal) || value);
   return number > 0 ? number : null;
@@ -54,7 +63,7 @@ export const summarize = (entries, votes) => {
     if (given.length)
       voters.push({
         voter,
-        average: given.reduce((a, b) => a + b, 0) / given.length,
+        average: mean(given),
         low: Math.min(...given),
         high: Math.max(...given),
         ratings: given,
@@ -69,9 +78,8 @@ export const summarize = (entries, votes) => {
 
   const mixes = Array.from(byNumber.values()).map((mix) => ({
     ...mix,
-    average: mix.ratings.length
-      ? mix.ratings.reduce((a, b) => a + b, 0) / mix.ratings.length
-      : null,
+    average: mix.ratings.length ? mean(mix.ratings) : null,
+    deviation: deviation(mix.ratings),
   }));
   const hasRatings = voters.length > 0;
 

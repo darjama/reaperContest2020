@@ -1,18 +1,17 @@
 import * as React from 'react';
 import { pad } from '../Vote/voteHelpers.js';
+import useNavHeight from '../common/useNavHeight.js';
 
 export default function Comments({ comments, mixes }) {
   const [mix, setMix] = React.useState('');
   const [voter, setVoter] = React.useState('');
   const [text, setText] = React.useState('');
   const [expanded, setExpanded] = React.useState(false);
-  const [navHeight, setNavHeight] = React.useState(0);
+  const navHeight = useNavHeight();
   const section = React.useRef(null);
   const toggled = React.useRef(false);
 
   const toggle = () => {
-    const nav = document.querySelector('.site-nav');
-    setNavHeight(nav ? nav.offsetHeight : 0);
     toggled.current = true;
     setExpanded(!expanded);
   };
@@ -87,12 +86,14 @@ export default function Comments({ comments, mixes }) {
       </div>
       <ul className='rs-comments'>
         {shown.map((c) => (
-          <li key={`${c.mixnum}-${c.voter}`}>
-            <small>
-              Mix {pad(c.mixnum)} · {names.get(c.mixnum)} · from Voter #
-              {c.voter}
-            </small>
-            {c.comment}
+          <li key={`${c.mixnum}-${c.voter}`} className='rs-comment'>
+            <div className='rs-comment-id'>
+              <b>
+                Mix {pad(c.mixnum)} · {names.get(c.mixnum)}
+              </b>
+              <small>from Voter #{c.voter}</small>
+            </div>
+            <p className='rs-note'>{c.comment}</p>
           </li>
         ))}
         {!shown.length ? (
