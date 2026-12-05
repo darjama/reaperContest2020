@@ -298,6 +298,47 @@
   }
 }
 
+.rs-comment-card {
+  scroll-margin-top: var(--nav-height);
+}
+
+.rs-comment-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.hm .rs-comment-title h2 {
+  margin: 0;
+}
+
+/* expanded: full width, no inner scrolling, the page scrolls instead */
+.rs-comment-card.rs-expanded {
+  grid-column: 1 / -1;
+}
+
+.rs-expanded .rs-comments {
+  max-height: none;
+  overflow: visible;
+}
+
+.rs-expanded .rs-comments li {
+  max-width: 75ch;
+}
+
+/* keep the controls in reach, where there's height to spare for them */
+@media (min-width: 700px) {
+  .rs-expanded .rs-comment-head {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 1;
+    background: var(--surface);
+    padding: 8px 0;
+  }
+}
+
 .rs-filters {
   display: flex;
   flex-wrap: wrap;

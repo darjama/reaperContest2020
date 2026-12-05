@@ -63,6 +63,17 @@ test('shows the winner, standings and comments, and sorts', async () => {
   expect(mixers(container)).toEqual(['Ann', 'Bo']);
 });
 
+test('the comments can be expanded and collapsed', async () => {
+  serve();
+  const { container } = show();
+  await screen.findByText('Standings');
+  const card = container.querySelector('.rs-comment-card');
+  fireEvent.click(screen.getByRole('button', { name: 'Expand' }));
+  expect(card.classList.contains('rs-expanded')).toBe(true);
+  fireEvent.click(screen.getByRole('button', { name: 'Collapse' }));
+  expect(card.classList.contains('rs-expanded')).toBe(false);
+});
+
 test('in the archive there are no congratulations', async () => {
   serve();
   show({ contestid: 202511 });
