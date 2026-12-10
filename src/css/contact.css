@@ -1,0 +1,114 @@
+/* Contact page. Builds on the shared .hm styles in home.css */
+.ct-hero {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.hm .ct-hero h1 {
+  color: var(--accent);
+  font-size: 3.75em;
+  margin-bottom: 8px;
+}
+
+.hm .ct-hero p {
+  margin: 0;
+}
+
+.ct-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding-top: 32px;
+}
+
+@media (min-width: 860px) {
+  .ct-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.ct-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.ct .ct-field {
+  display: block;
+  margin: 0 0 16px;
+  font-weight: 500;
+}
+
+.ct-field input,
+.ct-field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 10px 12px;
+  font: 400 16px 'Ubuntu', sans-serif;
+}
+
+.ct-field textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.ct-field input:focus-visible,
+.ct-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ct-error {
+  color: #ef9a85;
+  font-size: 14px;
+  margin: -10px 0 14px;
+}
+
+.ct-send {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.ct-why {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.ct-failed {
+  margin-top: 16px;
+  border: 1px solid #ef9a85;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.ct-sent {
+  text-align: center;
+  padding: 48px 24px;
+  border: 1px solid var(--accent);
+}
+
+.ct-sent p {
+  margin-bottom: 20px;
+}
+
+.ct h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.ct-side p {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.ct-side p:last-child {
+  margin-bottom: 0;
+}
