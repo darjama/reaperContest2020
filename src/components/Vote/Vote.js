@@ -1,119 +1,146 @@
-import React, { useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { updateNote } from '../../redux/notes/notesActions';
-import { ListGroup, Container, Button, Col, Row } from 'react-bootstrap';
-import loadable from '@loadable/component';
-import NotNowModal from '../common/NotNow';
-const ExcludeModal = loadable(() => import('./ExcludeModal'));
-const Player = loadable(() => import('../common/Player'));
-const VoteCard = loadable(() => import('./VoteCard'));
-const SubmitVote = loadable(() => import('./SubmitVote'));
-import Playlist from '../common/Playlist';
-import '../../css/vote.css';
-import { withRouter } from 'react-router-dom';
+import * as React from 'react';
+import { useSelector } from 'react-redux';
+import { Link, useLocation } from 'react-router-dom';
+import { Countdown, useNow } from '../Home/HomeContest.js';
+import VotingBooth from './VotingBooth.js';
+import '../../css/home.css';
+import '../../css/ballot.css';
 
-function Vote(props) {
-  const details = useSelector((state) => state.contestDetailReducer);
-  const entries = useSelector((state) => state.entriesDetailReducer);
-  const now = useSelector((state) => state.nowReducer);
-  const dispatch = useDispatch();
-  // now updates when the date/contest phase changes, so the voting window
-  // and the contest id are re-evaluated while the app stays open
-  const d = new Date(now);
-  const month = '0' + (d.getMonth() + 1).toString();
-  const contestId = details?.contestid || (d.getFullYear().toString() + month.slice(-2));
-
-  const { votestart, voteend, resultdate, prefix, songname, markers } = details ?? {};
-  const [top3, setTop3] = useState([null, null, null]);
-  const [excluded, setExcluded] = useState(undefined);
-
-  console.log('excluded', excluded);
-  useEffect(() => {
-    document.title = 'reaMIXed: Vote';
-    const localNotes = JSON.parse(localStorage.getItem('contestNotes'));
-    const localExcluded = JSON.parse(localStorage.getItem('excluded'));
-    if (localNotes?.contestId === contestId) {
-      dispatch(updateNote(localNotes));
-    } else {
-      localStorage.removeItem('contestNotes');
-    }
-    if (localExcluded?.contestId === contestId) {
-      setExcluded(localExcluded.mixnum);
-    } else {
-      localStorage.removeItem('excluded');
-    }
-    // re-runs when the contest month rolls over so saved notes/exclusions
-    // are validated against the new contest
-  }, [contestId]);
-
-  const entryList = entries
-    .sort((a, b) => a.mixnum - b.mixnum)
-    .map((entry) => {
-      return (
-        <VoteCard
-          key={entry._id}
-          entry={entry}
-          prefix={prefix}
-          contestId={contestId}
-          excluded={excluded === entry.mixnum}
-        />
-      );
-    });
-
-  const test = true;
-
-  const options = {
+const formatDay = (value) =>
+  new Date(value).toLocaleDateString('en-US', {
     weekday: 'long',
-    year: 'numeric',
     month: 'long',
     day: 'numeric',
-  };
-  let early = `Voting hasn't started yet. `;
-  if (votestart) early += `Come back on ${new Date(
-    votestart
-  ).toLocaleDateString('en-US', options)}.`;
-  const late = `Voting for this month is over. Check the homepage for results starting on ${new Date(
-    resultdate
-  ).toLocaleDateString('en-US', options)}.`;
+  });
 
+// its own component so the page doesn't re-render every second
+function VotingCountdown({ end }) {
+  const now = useNow();
   return (
-    <Container fluid style={{ maxWidth: '2200px' }}>
-      <NotNowModal start={votestart} end={voteend} early={early} late={late} />
-      {excluded === undefined && (
-        <ExcludeModal
-          contestId={contestId}
-          start={votestart}
-          end={voteend}
-          entries={entries}
-          setExcluded={setExcluded}
-        />
-      )}
-      <Row>
-        <Col xs={8} md={6} lg={5} xl={4}>
-          <div className='playerparent'>
-            <Player songName={songname} markers={markers} />
-            <Playlist entries={entries} prefix={prefix} random={true} />
-          </div>
-          <Button
-            style={{ margin: '10px' }}
-            href={`https://flac.reamixed.com/${contestId}/${contestId}flacs.zip`}
-            download
-          >
-            Download All Mixes from this Month
-          </Button>
-        </Col>
-        <Col>
-          <SubmitVote
-            voter={entries.filter((a) => a.mixnum === excluded)[0]}
-            setExcluded={setExcluded}
-            entriesCount={entries.length}
-          />
-          <div className='voteplparent'>
-            <div className='vcardcontainer'>{entryList}</div>
-          </div>
-        </Col>
-      </Row>
-    </Container>
+    <Countdown
+      phase={{ countdown: 'Voting ends in', target: end }}
+      now={now}
+    />
   );
 }
-export default withRouter(Vote);
+
+function Closed({ title, text, to, action }) {
+  const { search } = useLocation();
+  return (
+    <div className='hm-wrap vt-closed'>
+      <div className='hm-card'>
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <Link className='hm-btn hm-ghost' to={to + search}>
+          {action}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export default function Vote() {
+  const details = useSelector((state) => state.contestDetailReducer);
+  const entries = useSelector((state) => state.entriesDetailReducer);
+  // ticks whenever the contest phase changes while the app stays open
+  const now = new Date(useSelector((state) => state.nowReducer));
+  const { search } = useLocation();
+
+  React.useEffect(() => {
+    document.title = 'reaMIXed: Vote';
+  }, []);
+
+  const { votestart, voteend, resultdate, songname, artist, contestid } =
+    details || {};
+  const start = new Date(votestart);
+  const end = new Date(voteend);
+  // details is {} while loading and null when there is no contest
+  const loading = details != null && !votestart;
+  const testing = new URLSearchParams(search).get('sh') === 'test093';
+  const inWindow = now >= start && now <= end;
+  const open = !!votestart && (testing || inWindow);
+  const contestId = String(
+    contestid || now.getFullYear() * 100 + now.getMonth() + 1
+  );
+
+  let content;
+  if (loading)
+    content = (
+      <div className='hm-wrap vt-closed'>
+        <p>Loading…</p>
+      </div>
+    );
+  else if (open)
+    content = (
+      <VotingBooth
+        key={contestId}
+        contestId={contestId}
+        entries={entries}
+        details={details}
+        resultDay={formatDay(resultdate)}
+      />
+    );
+  else if (now < start)
+    content = (
+      <Closed
+        title="Voting hasn't started yet"
+        text={`Come back on ${formatDay(start)}.`}
+        to='/getstarted#rules'
+        action='Read the Rules'
+      />
+    );
+  else if (now > end)
+    content =
+      now >= new Date(resultdate) ? (
+        <Closed
+          title='Voting is over'
+          text='The results are in.'
+          to='/results'
+          action='See the Results'
+        />
+      ) : (
+        <Closed
+          title='Voting is over'
+          text={`Results are announced on ${formatDay(resultdate)}.`}
+          to='/'
+          action='Back to Home'
+        />
+      );
+  else
+    content = (
+      <Closed
+        title='No contest right now'
+        text='There is nothing to vote on at the moment. Please check back soon.'
+        to='/'
+        action='Back to Home'
+      />
+    );
+
+  return (
+    <div className='hm vt'>
+      <header className='hm-hero'>
+        <div className='hm-wrap vt-hero'>
+          <div>
+            <h1>{open ? 'Voting is Open' : 'Voting'}</h1>
+            {songname ? (
+              <p>
+                This month's song:{' '}
+                <b>
+                  "{songname}" by {artist}
+                </b>
+                {open ? (
+                  <React.Fragment>
+                    <br />
+                    Listen to the mixes and rate each one.
+                  </React.Fragment>
+                ) : null}
+              </p>
+            ) : null}
+          </div>
+          {inWindow ? <VotingCountdown end={end} /> : null}
+        </div>
+      </header>
+      {content}
+    </div>
+  );
+}

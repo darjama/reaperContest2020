@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
-import Hero from '../common/Hero';
 import { useHistory } from 'react-router-dom';
-import { Button, Form, Spinner } from 'react-bootstrap';
 import axios from 'axios';
 import Results from '../Results/Results';
-import '/src/css/archive.css';
+import '../../css/home.css';
+import '../../css/archive.css';
 
 // Number of contests rendered per lazy-loading batch.
 const PAGE_SIZE = 6;
@@ -13,12 +12,67 @@ const PAGE_SIZE = 6;
 // Delay before the search is applied while the user is typing.
 const SEARCH_DEBOUNCE_MS = 300;
 
+const yearOf = (contest) => String(contest.contestid).substring(0, 4);
+
+const formatDay = (date) =>
+  date.toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  });
+
+function ContestCard({ contest, now, onOpen }) {
+  const resultDate = contest.resultdate ? new Date(contest.resultdate) : null;
+  const available = resultDate ? resultDate <= new Date(now) : false;
+  const [broken, setBroken] = useState(false);
+  return (
+    <li>
+      <button
+        type='button'
+        className='ar-item'
+        disabled={!available}
+        onClick={() => onOpen(contest.contestid)}
+      >
+        <span className='ar-cover'>
+          {contest.artistimg && !broken ? (
+            <img
+              src={contest.artistimg}
+              alt={contest.artist}
+              loading='lazy'
+              onError={() => setBroken(true)}
+            />
+          ) : (
+            <span aria-hidden='true'>{(contest.artist || '?').charAt(0)}</span>
+          )}
+          <span className='ar-badge'>{contest.contestlabel}</span>
+        </span>
+        <span className='ar-body'>
+          <span className='ar-song'>{contest.songname}</span>
+          <span className='ar-artist'>{contest.artist}</span>
+          {contest.description ? (
+            <span className='ar-desc'>{contest.description}</span>
+          ) : null}
+          <span className='ar-status'>
+            {available
+              ? 'View results →'
+              : resultDate
+              ? `Results on ${formatDay(resultDate)}`
+              : 'Results pending'}
+          </span>
+        </span>
+      </button>
+    </li>
+  );
+}
+
 const Archive = function (props) {
   const [contestList, setContestList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [archiveContest, setArchiveContest] = useState();
   const [searchTerm, setSearchTerm] = useState('');
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('');
+  const [year, setYear] = useState('');
+  const [failed, setFailed] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const sentinelRef = useRef(null);
   // re-renders when the date/contest phase changes so contest availability
@@ -32,25 +86,29 @@ const Archive = function (props) {
     .toLowerCase()
     .split(/\s+/)
     .filter(Boolean);
-  const filteredContests = searchTerms.length
-    ? contestList.filter((contest) => {
-        const haystack = [
-          contest.contestlabel,
-          contest.songname,
-          contest.artist,
-          contest.description,
-        ]
-          .filter(Boolean)
-          .join(' ')
-          .toLowerCase();
-        return searchTerms.every((term) => haystack.includes(term));
-      })
-    : contestList;
+  const filteredContests = contestList.filter((contest) => {
+    if (year && yearOf(contest) !== year) return false;
+    const haystack = [
+      contest.contestlabel,
+      contest.songname,
+      contest.artist,
+      contest.description,
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+    return searchTerms.every((term) => haystack.includes(term));
+  });
+  const years = Array.from(new Set(contestList.map(yearOf)))
+    .sort()
+    .reverse();
 
   const updateAC = function (id) {
     if (id === '0' || id === 0) return;
     setArchiveContest(id);
     history.push('/archive?id=' + id);
+    // the results start at the top, not where the card was
+    document.documentElement.scrollTop = 0;
   };
 
   const showContestList = function () {
@@ -64,6 +122,16 @@ const Archive = function (props) {
       setDebouncedSearchTerm('');
       setVisibleCount(PAGE_SIZE);
     }
+  };
+
+  const changeYear = function (value) {
+    setYear(value);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const clearFilters = function () {
+    updateSearch('');
+    changeYear('');
   };
 
   // Only apply the search after the user pauses typing.
@@ -91,7 +159,10 @@ const Archive = function (props) {
       })
       .catch((err) => {
         console.log(err);
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          setFailed(true);
+          setLoading(false);
+        }
       });
     return () => {
       cancelled = true;
@@ -147,163 +218,113 @@ const Archive = function (props) {
     );
   };
 
-  return (
-    <div style={{ textAlign: 'center' }}>
-      <Hero name='Contest Archives' />
+  const count = contestList.length;
+  const countText = searchTerms.length
+    ? `${filteredContests.length} of ${count} contests match "${debouncedSearchTerm.trim()}"`
+    : year
+    ? `${filteredContests.length} of ${count} contests`
+    : `${count} contests`;
 
-      {archiveContest ? (
-        <div>
-          <Button
-            variant='outline-light'
-            style={{ margin: '10px' }}
-            onClick={showContestList}
+  let content;
+  if (loading) content = <p className='ar-message'>Loading…</p>;
+  else if (failed)
+    content = (
+      <p className='ar-message'>
+        The archive couldn't be loaded. Please try again later.
+      </p>
+    );
+  else
+    content = (
+      <React.Fragment>
+        <div className='ar-tools'>
+          <p role='status'>{countText}</p>
+          <select
+            aria-label='Year'
+            value={year}
+            onChange={(e) => changeYear(e.target.value)}
           >
-            &#8592; All contests
-          </Button>
-          <Results contestid={archiveContest} />
+            <option value=''>All years</option>
+            {years.map((y) => (
+              <option key={y}>{y}</option>
+            ))}
+          </select>
         </div>
-      ) : (
-        <div className='archive'>
-          <Form
-            className='archive-search'
-            onSubmit={(e) => e.preventDefault()}
-          >
-            <Form.Control
+        <ul className='ar-grid'>
+          {filteredContests.slice(0, visibleCount).map((contest) => (
+            <ContestCard
+              key={contest._id}
+              contest={contest}
+              now={now}
+              onOpen={updateAC}
+            />
+          ))}
+        </ul>
+        {count > 0 && filteredContests.length === 0 ? (
+          <div className='ar-message'>
+            <p>No contests match your search.</p>
+            <button
+              type='button'
+              className='hm-btn hm-ghost'
+              onClick={clearFilters}
+            >
+              Clear search
+            </button>
+          </div>
+        ) : null}
+        {visibleCount < filteredContests.length && (
+          <div ref={sentinelRef} className='ar-sentinel'>
+            {typeof IntersectionObserver === 'undefined' ? (
+              <button
+                type='button'
+                className='hm-btn hm-ghost'
+                onClick={loadMore}
+              >
+                Load more contests
+              </button>
+            ) : (
+              'Loading more contests…'
+            )}
+          </div>
+        )}
+      </React.Fragment>
+    );
+
+  return (
+    <div className={`hm ar${archiveContest ? ' ar-viewing' : ''}`}>
+      <header className='hm-hero'>
+        <div className='hm-wrap ar-hero'>
+          <div>
+            <h1>Archive</h1>
+            <p>Every past contest, with its mixes and results.</p>
+          </div>
+          {archiveContest ? null : (
+            <input
               type='search'
-              className='archive-search__input'
-              placeholder='Search by song, artist, contest or description'
+              className='ar-search'
+              placeholder='Search song, artist, month…'
               aria-label='Search contests'
               autoComplete='off'
               value={searchTerm}
               onChange={(e) => updateSearch(e.target.value)}
             />
-            {searchTerm && (
-              <Button
-                type='button'
-                variant='outline-light'
-                onClick={() => updateSearch('')}
-              >
-                Clear
-              </Button>
-            )}
-          </Form>
-
-          {loading ? (
-            <Spinner animation='border' variant='light' />
-          ) : (
-            <>
-              <p className='archive-search__count'>
-                {searchTerms.length
-                  ? `${filteredContests.length} of ${
-                      contestList.length
-                    } contests match "${debouncedSearchTerm.trim()}"`
-                  : `${contestList.length} contests`}
-              </p>
-
-              {filteredContests.length === 0 ? (
-                <div className='archive-empty'>
-                  <p>No contests match "{debouncedSearchTerm.trim()}".</p>
-                  <Button
-                    type='button'
-                    variant='outline-light'
-                    onClick={() => updateSearch('')}
-                  >
-                    Clear search
-                  </Button>
-                </div>
-              ) : (
-                <div className='archive-list'>
-                  {filteredContests.slice(0, visibleCount).map((contest) => {
-                    const resultDate = contest.resultdate
-                      ? new Date(contest.resultdate)
-                      : null;
-                    const available = resultDate
-                      ? resultDate <= new Date(now)
-                      : false;
-                    return (
-                      <article
-                        key={contest._id}
-                        className={
-                          'archive-item' +
-                          (available ? '' : ' archive-item--disabled')
-                        }
-                        role={available ? 'button' : undefined}
-                        tabIndex={available ? 0 : undefined}
-                        onClick={() =>
-                          available && updateAC(contest.contestid)
-                        }
-                        onKeyDown={(e) => {
-                          if (
-                            available &&
-                            (e.key === 'Enter' || e.key === ' ')
-                          ) {
-                            e.preventDefault();
-                            updateAC(contest.contestid);
-                          }
-                        }}
-                      >
-                        {contest.artistimg ? (
-                          <img
-                            className='archive-item__image'
-                            src={contest.artistimg}
-                            alt={contest.artist}
-                            loading='lazy'
-                          />
-                        ) : (
-                          <div className='archive-item__image archive-item__image--placeholder'>
-                            No artist image
-                          </div>
-                        )}
-                        <div className='archive-item__body'>
-                          <div className='archive-item__heading'>
-                            <span className='archive-item__label'>
-                              {contest.contestlabel}
-                            </span>
-                            <span className='archive-item__status'>
-                              {available
-                                ? 'View results'
-                                : resultDate
-                                ? 'Results available ' +
-                                  resultDate.toLocaleDateString()
-                                : 'Results pending'}
-                            </span>
-                          </div>
-                          <h3 className='archive-item__title'>
-                            {contest.songname} by {contest.artist}
-                          </h3>
-                          {contest.description && (
-                            <p className='archive-item__description'>
-                              {contest.description}
-                            </p>
-                          )}
-                        </div>
-                      </article>
-                    );
-                  })}
-
-                  {visibleCount < filteredContests.length && (
-                    <div ref={sentinelRef} className='archive-sentinel'>
-                      {typeof IntersectionObserver === 'undefined' ? (
-                        <Button variant='outline-light' onClick={loadMore}>
-                          Load more contests
-                        </Button>
-                      ) : (
-                        <>
-                          <Spinner
-                            animation='border'
-                            variant='light'
-                            size='sm'
-                          />{' '}
-                          Loading more contests...
-                        </>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )}
-            </>
           )}
         </div>
+      </header>
+      {archiveContest ? (
+        <React.Fragment>
+          <div className='hm-wrap ar-back'>
+            <button
+              type='button'
+              className='hm-btn hm-ghost'
+              onClick={showContestList}
+            >
+              ← All contests
+            </button>
+          </div>
+          <Results contestid={archiveContest} />
+        </React.Fragment>
+      ) : (
+        <div className='hm-wrap'>{content}</div>
       )}
     </div>
   );

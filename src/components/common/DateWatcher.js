@@ -14,7 +14,7 @@ import {
 // contest phase changes (submission due, voting starts/ends, results date,
 // ...) or at midnight, and again whenever the tab regains focus (covers
 // laptops waking from sleep). When the phase or day has changed it ticks the
-// store so every availability gate (NotNow modal, Submit, Vote, Archive,
+// store so every availability gate (Submit, Vote, Archive,
 // Results) re-evaluates against the current date. When the month itself
 // rolls over it reloads the new contest's details and entries.
 function DateWatcher({

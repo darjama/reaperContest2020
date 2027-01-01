@@ -34,13 +34,21 @@ exports.addEntry = function (req, res) {
   });
 };
 
+// Anyone can call this, so only what the Vote and Results pages show is sent.
+// Never add email, ipaddr, message or zipfile.
+const PUBLIC_FIELDS =
+  'mixnum contestant contestid offset normalize dynamicRange trackCount uploadSuccessful zipfile';
+
 exports.entries = function (req, res) {
   Entry.find(
     { contestid: req.params.contestid, mixnum: { $ne: null } },
-    {},
+    PUBLIC_FIELDS,
     { sort: { mixnum: 1 } },
     function (err, list) {
-      if (err) res.send(err);
+      if (err) {
+        console.log(err);
+        return res.status(500).send("Couldn't load the entries.");
+      }
       res.json(list);
     }
   );

@@ -1,0 +1,301 @@
+/* Submit page. Builds on the shared .hm styles in home.css */
+.sb-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.hm .sb-hero h1 {
+  color: var(--accent);
+  font-size: 3.75em;
+  margin-bottom: 8px;
+}
+
+.sb-hero .hm-count {
+  width: 340px;
+  max-width: 100%;
+}
+
+.sb-body {
+  padding-top: 32px;
+}
+
+.sb-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .sb-layout {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  }
+}
+
+.sb-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.sb h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sb h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.sb-num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 19px;
+}
+
+.sb-stack section + section .sb-num {
+  background: var(--blue);
+}
+
+/* file drop area; the input stays reachable by keyboard */
+.sb-drop {
+  position: relative;
+  display: block;
+  margin: 0;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  padding: 28px 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.sb-drop:hover,
+.sb-over {
+  border-color: var(--accent);
+  background: rgba(132, 193, 61, 0.06);
+}
+
+.sb-drop:focus-within {
+  outline: 2px solid var(--accent);
+}
+
+.sb-drop svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sb-drop b {
+  display: block;
+  margin-top: 6px;
+  font: 700 20px var(--head);
+  overflow-wrap: anywhere;
+}
+
+.sb-drop small {
+  color: var(--muted);
+}
+
+.sb-drop input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* check results */
+.sb-ok {
+  --state: var(--accent);
+}
+
+.sb-fail {
+  --state: #ef9a85;
+}
+
+.sb-checking,
+.sb-report {
+  margin-top: 18px;
+}
+
+.sb-verdict {
+  border: 1px solid var(--state);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-weight: 500;
+}
+
+.sb-verdict span {
+  display: block;
+  margin-top: 6px;
+  font-weight: 400;
+  color: var(--text-soft);
+}
+
+.sb-report ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.sb-report li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.sb-report li:first-child {
+  border-top: 0;
+}
+
+.sb-report i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--state);
+  color: var(--accent-ink);
+  font: 700 13px 'Ubuntu', sans-serif;
+}
+
+.sb-report li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sb-report small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* form fields */
+.sb-field {
+  display: block;
+  margin: 0 0 14px;
+  font-weight: 500;
+}
+
+.sb-field span {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.sb-field input,
+.sb-field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 10px 12px;
+  font: 400 16px 'Ubuntu', sans-serif;
+}
+
+.sb-field input:focus-visible,
+.sb-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sb-error {
+  color: #ef9a85;
+  font-size: 14px;
+  margin: 6px 0 12px;
+}
+
+.hm .sb-why {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.sb-send {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.sb-progress {
+  margin-top: 18px;
+}
+
+.sb-progress > div {
+  height: 10px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: var(--bg);
+  border-radius: 9px;
+}
+
+.sb-progress i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* sidebar */
+.sb aside ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+.sb aside p {
+  margin: 0;
+}
+
+.sb-note {
+  margin-top: 12px;
+  border: 1px solid var(--rust);
+  background: rgba(192, 126, 104, 0.14);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+/* success and closed states */
+.sb-panel {
+  text-align: center;
+  padding: 40px 24px;
+  border: 1px solid var(--accent);
+}
+
+.hm .sb-panel h2 {
+  justify-content: center;
+  font-size: 2em;
+}
+
+.sb-panel > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.sb-panel p {
+  margin-bottom: 20px;
+}

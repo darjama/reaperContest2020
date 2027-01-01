@@ -1,169 +1,197 @@
-.archive {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 12px 30px;
-}
-
-.archive-intro {
-  color: #dddddd;
-  margin: 10px auto 20px;
-  max-width: 900px;
-}
-
-.archive-intro a {
-  color: #ffd54f;
-}
-
-.archive-search {
+/* Archive page. Builds on the shared .hm styles in home.css */
+.ar-hero {
   display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
   align-items: center;
+  justify-content: space-between;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.hm .ar-hero h1 {
+  color: var(--accent);
+  font-size: 3.75em;
+  margin-bottom: 8px;
+}
+
+.hm .ar-hero p {
+  margin: 0;
+}
+
+.ar-search,
+.ar-tools select {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'Ubuntu', sans-serif;
+}
+
+.ar-search {
+  flex: 1 1 280px;
+  max-width: 420px;
+  padding: 11px 14px;
+  font-size: 16px;
+}
+
+.ar-search:focus-visible,
+.ar-tools select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ar-tools {
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-  max-width: 700px;
-  margin: 0 auto 8px;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
 }
 
-.archive-search__input.form-control {
-  flex: 1 1 auto;
-  min-width: 0;
-  background-color: #2b3035;
-  border-color: #555555;
-  color: #ffffff;
+.hm .ar-tools p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
 }
 
-.archive-search__input.form-control::placeholder {
-  color: #999999;
+.ar-tools select {
+  padding: 7px 12px;
+  font-size: 14px;
 }
 
-.archive-search__input.form-control:focus {
-  background-color: #2b3035;
-  border-color: #ffd54f;
-  color: #ffffff;
-  box-shadow: 0 0 0 0.2rem rgba(255, 213, 79, 0.2);
-}
-
-.archive-search__count {
-  margin: 0 0 16px;
-  color: #bbbbbb;
-  font-size: 0.9rem;
-}
-
-.archive-empty {
-  padding: 30px 0;
-  color: #dddddd;
-}
-
-.archive-list {
+.ar-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 16px;
-  align-items: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 16px 0 0;
 }
 
-.archive-item {
+.ar-item {
   display: flex;
   flex-direction: column;
-  gap: 10px;
   align-items: stretch;
-  text-align: left;
-  padding: 12px;
-  color: #ffffff;
-  background-color: #3b4248;
-  border: 1px solid #555555;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-
-.archive-item:hover,
-.archive-item:focus {
-  border-color: #ffd54f;
-  outline: none;
-  transform: translateY(-1px);
-}
-
-.archive-item--disabled {
-  cursor: default;
-  opacity: 0.55;
-}
-
-.archive-item--disabled:hover,
-.archive-item--disabled:focus {
-  border-color: #555555;
-  transform: none;
-}
-
-.archive-item__image {
-  flex: 0 0 auto;
   width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 6px;
-  background-color: #222222;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  font-family: 'Ubuntu', sans-serif;
+  cursor: pointer;
 }
 
-.archive-item__image--placeholder {
+.ar-item:hover:enabled,
+.ar-item:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.ar-item:disabled {
+  cursor: default;
+}
+
+/* shows the reaper colours behind the initial when there's no artist image */
+.ar-cover {
+  position: relative;
   display: grid;
   place-items: center;
-  color: #aaaaaa;
-  font-size: 0.9rem;
+  height: 170px;
+  color: #fff;
+  font: 700 44px var(--head);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  background:
+    radial-gradient(circle at 22% 68%, #7ab636 0 24%, transparent 25%),
+    radial-gradient(circle at 68% 18%, #5d8fc9 0 22%, transparent 23%),
+    radial-gradient(circle at 64% 62%, #a86b58 0 28%, transparent 29%),
+    #0d0f11;
+}
+
+.ar-cover img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ar-item:disabled .ar-cover {
+  filter: grayscale(0.8) brightness(0.6);
+}
+
+.ar-badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 3px 11px;
+  white-space: nowrap;
+  background: rgba(18, 22, 26, 0.85);
+  border-radius: 999px;
+  font: 700 14px var(--head);
+  text-shadow: none;
+}
+
+.ar-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+
+.ar-song {
+  font: 700 23px/1.15 var(--head);
+  overflow-wrap: anywhere;
+}
+
+.ar-artist {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.ar-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.ar-status {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--accent);
+  font: 700 17px var(--head);
+}
+
+.ar-item:disabled .ar-status {
+  color: var(--muted);
+}
+
+.ar-message {
+  padding: 40px 0;
   text-align: center;
 }
 
-.archive-item__body {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.archive-item__heading {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4px 12px;
-}
-
-.archive-item__label {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #ffd54f;
-}
-
-.archive-item__status {
-  flex: 0 0 auto;
-  font-size: 0.85rem;
-  color: #bbbbbb;
-}
-
-.archive-item__title {
-  margin: 0;
-  font-size: 1.3rem;
-  color: #ffffff;
-}
-
-.archive-item__description {
-  margin: 0;
-  color: #d6d6d6;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.archive-sentinel {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
+.ar-sentinel {
   min-height: 60px;
-  color: #bbbbbb;
+  padding-top: 24px;
+  text-align: center;
+  color: var(--muted);
 }
 
-@media only screen and (max-width: 719px) {
-  .archive-list {
-    grid-template-columns: 1fr;
-  }
+/* a single contest; the results bring their own spacing and player */
+.hm.ar-viewing {
+  padding-bottom: 0;
+}
+
+.ar-back {
+  padding-top: 24px;
 }
